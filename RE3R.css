@@ -35,7 +35,7 @@ img {
 	z-index: 1;
 	width: 76px;
 	height: 76px;
-	background: url(https://cdn.discordapp.com/attachments/551840398016774193/700033332511244399/Empty.png) no-repeat;
+	background: url(https://raw.githubusercontent.com/SpeedrunTooling/InventoryHUD/refs/heads/main/RE3R/Empty.png) no-repeat;
 	margin: 5px 5px 0 5px;
 }
 
@@ -43,7 +43,7 @@ img {
 	z-index: 1;
 	width: 76px;
 	height: 76px;
-	background: url(https://cdn.discordapp.com/attachments/551840398016774193/700033333832187925/Slot1.png) no-repeat;
+	background: url(https://raw.githubusercontent.com/SpeedrunTooling/InventoryHUD/refs/heads/main/RE3R/Slot1.png) no-repeat;
 	position: relative;
 	flex-shrink: 0;
 	margin: 5px 5px 0 5px;
@@ -53,7 +53,7 @@ img {
 	z-index: 2;
 	width: 162px;
 	height: 76px;
-	background: url(https://cdn.discordapp.com/attachments/551840398016774193/700033339817721906/Slot2.png) no-repeat;
+	background: url(https://raw.githubusercontent.com/SpeedrunTooling/InventoryHUD/refs/heads/main/RE3R/Slot2.png) no-repeat;
 	position: relative;
 	flex-shrink: 0;
 	margin: 5px 5px 0 5px;

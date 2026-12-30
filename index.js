@@ -1847,22 +1847,22 @@ function RE3GetCurrentItemAmmo(inventory, currentWeaponID) {
 function RE3RGetItems(data) {
 	var mainContainer = document.getElementById("inventoryRER");
 	mainContainer.innerHTML = "";
-	if (data.PlayerInventory[0].SlotPosition == null) {
+	if (data.Items[0].SlotNo == null) {
 		mainContainer.innerHTML = `<div class="emptyslot"></div>`;
 		return;
 	}
-	PlayerInventory = data.PlayerInventory;
+	PlayerInventory = data.Items;
 	PlayerInventory.sort(function (a, b) {
-		if (a.SlotPosition > b.SlotPosition) {
+		if (a.SlotNo > b.SlotNo) {
 			return 1;
 		}
 
-		if (a.SlotPosition < b.SlotPosition) {
+		if (a.SlotNo < b.SlotNo) {
 			return -1;
 		}
 		return 0;
 	});
-	InventoryCount = data.PlayerInventoryCount;
+	InventoryCount = data.InventoryCount;
 
 	var newData = [];
 
@@ -1871,590 +1871,590 @@ function RE3RGetItems(data) {
 		var previousItemExists = typeof previousItem !== "undefined";
 		var previousItemIsDouble =
 			previousItemExists &&
-			typeof newData[previousItem.SlotPosition] !== "undefined" &&
-			newData[previousItem.SlotPosition].includes("inventoryslot2");
+			typeof newData[previousItem.SlotNo] !== "undefined" &&
+			newData[previousItem.SlotNo].includes("inventoryslot2");
 
 		if (PlayerInventory[i].IsEmptySlot) {
 			if (!previousItemIsDouble) {
-				newData[PlayerInventory[i].SlotPosition] = `<div class="emptyslot"></div>`;
+				newData[PlayerInventory[i].SlotNo] = `<div class="emptyslot"></div>`;
 			}
 		} else if (PlayerInventory[i].IsItem) {
-			switch (PlayerInventory[i].ItemID) {
+			switch (PlayerInventory[i].ItemId) {
 				case 1:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/FirstAidSpray.png" alt="First Aid Spray"/></div>`;
 					break;
 				case 2:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/GreenHerb.png" alt="Green Herb"/></div>`;
 					break;
 				case 3:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/RedHerb.png" alt="Red Herb"/></div>`;
 					break;
 				case 5:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/MixedHerbsGG.png" alt="Mixed Herb (G+G)"/></div>`;
 					break;
 				case 6:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/MixedHerbsGR.png" alt="Mixed Herb (G+R)"/></div>`;
 					break;
 				case 9:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/MixedHerbsGGG.png" alt="Mixed Herb (G+G+G)"/></div>`;
 					break;
 				case 22:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/GreenHerb2.png" alt="Green Herb 2"/></div>`;
 					break;
 				case 23:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/RedHerb2.png" alt="Red Herb 2"/></div>`;
 					break;
 				case 31:
 					newData[
-						PlayerInventory[i].SlotPosition
-					] = `<div class="inventoryslot"><img src="RE3R/HandgunAmmo.png" alt="Handgun Ammo"><div class="quantity">${PlayerInventory[i].Quantity}</div></div>`;
+						PlayerInventory[i].SlotNo
+					] = `<div class="inventoryslot"><img src="RE3R/HandgunAmmo.png" alt="Handgun Ammo"><div class="quantity">${PlayerInventory[i].Count}</div></div>`;
 					break;
 				case 32:
 					newData[
-						PlayerInventory[i].SlotPosition
-					] = `<div class="inventoryslot"><img src="RE3R/ShotgunAmmo.png" alt="Shotgun Ammo"><div class="quantity">${PlayerInventory[i].Quantity}</div></div>`;
+						PlayerInventory[i].SlotNo
+					] = `<div class="inventoryslot"><img src="RE3R/ShotgunAmmo.png" alt="Shotgun Ammo"><div class="quantity">${PlayerInventory[i].Count}</div></div>`;
 					break;
 				case 33:
 					newData[
-						PlayerInventory[i].SlotPosition
-					] = `<div class="inventoryslot"><img src="RE3R/AssaultRifleAmmo.png" alt="Assault Rifle Ammo"><div class="quantity">${PlayerInventory[i].Quantity}</div></div>`;
+						PlayerInventory[i].SlotNo
+					] = `<div class="inventoryslot"><img src="RE3R/AssaultRifleAmmo.png" alt="Assault Rifle Ammo"><div class="quantity">${PlayerInventory[i].Count}</div></div>`;
 					break;
 				case 34:
 					newData[
-						PlayerInventory[i].SlotPosition
-					] = `<div class="inventoryslot"><img src="RE3R/MAGAmmo.png" alt="MAG Ammo"><div class="quantity">${PlayerInventory[i].Quantity}</div></div>`;
+						PlayerInventory[i].SlotNo
+					] = `<div class="inventoryslot"><img src="RE3R/MAGAmmo.png" alt="MAG Ammo"><div class="quantity">${PlayerInventory[i].Count}</div></div>`;
 					break;
 				case 36:
 					newData[
-						PlayerInventory[i].SlotPosition
-					] = `<div class="inventoryslot"><img src="RE3R/MineRounds.png" alt="Mine Rounds"><div class="quantity">${PlayerInventory[i].Quantity}</div></div>`;
+						PlayerInventory[i].SlotNo
+					] = `<div class="inventoryslot"><img src="RE3R/MineRounds.png" alt="Mine Rounds"><div class="quantity">${PlayerInventory[i].Count}</div></div>`;
 					break;
 				case 37:
 					newData[
-						PlayerInventory[i].SlotPosition
-					] = `<div class="inventoryslot"><img src="RE3R/ExplosiveRounds.png" alt="Explosive Rounds"><div class="quantity">${PlayerInventory[i].Quantity}</div></div>`;
+						PlayerInventory[i].SlotNo
+					] = `<div class="inventoryslot"><img src="RE3R/ExplosiveRounds.png" alt="Explosive Rounds"><div class="quantity">${PlayerInventory[i].Count}</div></div>`;
 					break;
 				case 38:
 					newData[
-						PlayerInventory[i].SlotPosition
-					] = `<div class="inventoryslot"><img src="RE3R/AcidRounds.png" alt="Acid Rounds"><div class="quantity">${PlayerInventory[i].Quantity}</div></div>`;
+						PlayerInventory[i].SlotNo
+					] = `<div class="inventoryslot"><img src="RE3R/AcidRounds.png" alt="Acid Rounds"><div class="quantity">${PlayerInventory[i].Count}</div></div>`;
 					break;
 				case 39:
 					newData[
-						PlayerInventory[i].SlotPosition
-					] = `<div class="inventoryslot"><img src="RE3R/FlameRounds.png" alt="Flame Rounds"><div class="quantity">${PlayerInventory[i].Quantity}</div></div>`;
+						PlayerInventory[i].SlotNo
+					] = `<div class="inventoryslot"><img src="RE3R/FlameRounds.png" alt="Flame Rounds"><div class="quantity">${PlayerInventory[i].Count}</div></div>`;
 					break;
 				case 61:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/Gunpowder.png" alt="Gunpowder"/></div>`;
 					break;
 				case 62:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/HighGradeGunpowder.png" alt="High-Grade Gunpowder"/></div>`;
 					break;
 				case 63:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/ExplosiveA.png" alt="Explosive A"/></div>`;
 					break;
 				case 64:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/ExplosiveB.png" alt="Explosive B"/></div>`;
 					break;
 				case 76:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/ModeratorHandgun.png" alt="Moderator Handgun"/></div>`;
 					break;
 				case 77:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/DotSightHandgun.png" alt="Dot Sight Handgun"/></div>`;
 					break;
 				case 78:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/ExtendedMagazineHandgun.png" alt="Extended Magazine Handgun"/></div>`;
 					break;
 				case 91:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/SemiAutoBarrel.png" alt="Semi-Auto Barrel"/></div>`;
 					break;
 				case 92:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/TacticalStockShotgun.png" alt="Tactical Stock Shotgun"/></div>`;
 					break;
 				case 93:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/ShellHolderShotgun.png" alt="Shell Holder Shotgun"/></div>`;
 					break;
 				case 96:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/ScopeAssaultRifle.png" alt="Scope Assault Rifle"/></div>`;
 					break;
 				case 97:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/DualMagazineAssaultRifle.png" alt="Dual Magazine Assault Rifle"/></div>`;
 					break;
 				case 98:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/TacticalGripAssaultRifle.png" alt="Tactical Grip Assault Rifle"/></div>`;
 					break;
 				case 101:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/ExBarrelMAG.png" alt="Ex Barrel MAG"/></div>`;
 					break;
 				case 131:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/AudiocassetteTape.png" alt="Audiocassette Tape"/></div>`;
 					break;
 				case 151:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/LockPick.png" alt="Lock Pick"/></div>`;
 					break;
 				case 152:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/BoltCutters.png" alt="Bolt Cutters"/></div>`;
 					break;
 				case 161:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/Battery.png" alt="Battery"/></div>`;
 					break;
 				case 162:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/SafetyDepositKey.png" alt="Safety Deposit Key"/></div>`;
 					break;
 				case 164:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/BradsIDCard.png" alt="Brads ID Card"/></div>`;
 					break;
 				case 165:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/DetonatorNoBattery.png" alt="Detonator No Battery"/></div>`;
 					break;
 				case 166:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/Detonator.png" alt="Detonator"/></div>`;
 					break;
 				case 181:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/FireHose.png" alt="Fire Hose"/></div>`;
 					break;
 				case 182:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/KendosGateKey.png" alt="Kendo's Gate Key"/></div>`;
 					break;
 				case 185:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/CaseLockPick.png" alt="Case Lock Pick"/></div>`;
 					break;
 				case 186:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot2"><img src="RE3R/BatteryPack.png" alt="Battery Pack"/></div>`;
 
 					break;
 				case 187:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/GreenJewel.png" alt="Green Jewel"/></div>`;
 					break;
 				case 188:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/BlueJewel.png" alt="Blue Jewel"/></div>`;
 					break;
 				case 189:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/RedJewel.png" alt="Red Jewel"/></div>`;
 					break;
 				case 192:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/FancyBox.png" alt="Fancy Box Green Jewel"/></div>`;
 					break;
 				case 193:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/FancyBox.png" alt="Fancy Box Blue Jewel"/></div>`;
 					break;
 				case 194:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/FancyBox.png" alt="Fancy Box Red Jewel"/></div>`;
 					break;
 				case 211:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/HospitalIDCard.png" alt="Hospital ID Card"/></div>`;
 					break;
 				case 212:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/TapePlayerTapeInserted.png" alt="Tape Player Tape Inserted"/></div>`;
 					break;
 				case 213:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/AudiocassetteTape.png" alt="Audiocassette Tape2"/></div>`;
 					break;
 				case 214:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/TapePlayer.png" alt="Tape Player"/></div>`;
 					break;
 				case 215:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/VaccineSample.png" alt="Vaccine Sample"/></div>`;
 					break;
 				case 217:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/Detonator.png" alt="Detonator2"/></div>`;
 					break;
 				case 218:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/LockerRoomKey.png" alt="Locker Room Key"/></div>`;
 					break;
 				case 222:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/Fuse3.png" alt="Fuse3"/></div>`;
 					break;
 				case 223:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/Fuse2.png alt="Fuse2"/></div>`;
 					break;
 				case 224:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/Fuse1.png" alt="Fuse1"/></div>`;
 					break;
 				case 231:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/" alt="Wristband"/></div>`;
 					break;
 				case 232:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/FlashDrive.png" alt="Flash Drive"/></div>`;
 					break;
 				case 233:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/Vaccine.png" alt="Vaccine"/></div>`;
 					break;
 				case 234:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/CultureSample.png" alt="Culture Sample"/></div>`;
 					break;
 				case 235:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/LiquidFilledTestTube.png" alt="Liquid-Filled Test Tube"/></div>`;
 					break;
 				case 236:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/VaccineBase.png" alt="Vaccine Base"/></div>`;
 					break;
 				case 264:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/FireHose.png" alt="Fire Hose2"/></div>`;
 					break;
 				case 301:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/IronDefenseCoin.png" alt="Iron Defense Coin"/></div>`;
 					break;
 				case 302:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/AssaultCoin.png" alt="Assault Coin"/></div>`;
 					break;
 				case 303:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/RecoveryCoin.png" alt="Recovery Coin"/></div>`;
 					break;
 				case 304:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/CraftingCompanion.png" alt="Crafting Companion"/></div>`;
 					break;
 				case 305:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/STARSFieldCombatManual.png" alt="STARS Field Combat Manual"/></div>`;
 					break;
 				case 311:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/SupplyCrate.png" alt="Supply Crate Extended Magazine Handgun"/></div>`;
 					break;
 				case 312:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/SupplyCrate.png" alt="Supply Crate Moderator Handgun"/></div>`;
 					break;
 				case 313:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/SupplyCrate.png" alt="Supply Crate Shotgun Shells"/></div>`;
 					break;
 				case 314:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/SupplyCrate.png" alt="Supply Crate Acid Rounds"/></div>`;
 					break;
 				case 315:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/SupplyCrate.png" alt="Supply Crate Flame Rounds"/></div>`;
 					break;
 				case 316:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot"><img src="RE3R/SupplyCrate.png" alt="Supply Crate Extended Barrel MAG"/></div>`;
 					break;
 			}
 		} else if (PlayerInventory[i].IsWeapon) {
-			switch (PlayerInventory[i].WeaponID) {
+			switch (PlayerInventory[i].WeaponId) {
 				case 1:
-					if (PlayerInventory[i].Attachments == 1) {
+					if (PlayerInventory[i].WeaponParts == 1) {
 						newData[
-							PlayerInventory[i].SlotPosition
-						] = `<div class="inventoryslot2"><img src="RE3R/G19Handgun1.png" alt="G19 Handgun"/><div class="quantity">${PlayerInventory[i].Quantity}</div></div>`;
+							PlayerInventory[i].SlotNo
+						] = `<div class="inventoryslot2"><img src="RE3R/G19Handgun1.png" alt="G19 Handgun"/><div class="quantity">${PlayerInventory[i].Count}</div></div>`;
 					}
-					else if (PlayerInventory[i].Attachments == 2)
+					else if (PlayerInventory[i].WeaponParts == 2)
 						newData[
-							PlayerInventory[i].SlotPosition
-						] = `<div class="inventoryslot"><img src="RE3R/G19Handgun2.png" alt="G19 Handgun"/><div class="quantity">${PlayerInventory[i].Quantity}</div></div>`;
-					else if (PlayerInventory[i].Attachments == 3) {
+							PlayerInventory[i].SlotNo
+						] = `<div class="inventoryslot"><img src="RE3R/G19Handgun2.png" alt="G19 Handgun"/><div class="quantity">${PlayerInventory[i].Count}</div></div>`;
+					else if (PlayerInventory[i].WeaponParts == 3) {
 						newData[
-							PlayerInventory[i].SlotPosition
-						] = `<div class="inventoryslot2"><img src="RE3R/G19Handgun3.png" alt="G19 Handgun"/><div class="quantity">${PlayerInventory[i].Quantity}</div></div>`;
+							PlayerInventory[i].SlotNo
+						] = `<div class="inventoryslot2"><img src="RE3R/G19Handgun3.png" alt="G19 Handgun"/><div class="quantity">${PlayerInventory[i].Count}</div></div>`;
 					}
-					else if (PlayerInventory[i].Attachments == 4)
+					else if (PlayerInventory[i].WeaponParts == 4)
 						newData[
-							PlayerInventory[i].SlotPosition
-						] = `<div class="inventoryslot"><img src="RE3R/G19Handgun4.png" alt="G19 Handgun"/><div class="quantity">${PlayerInventory[i].Quantity}</div></div>`;
-					else if (PlayerInventory[i].Attachments == 5) {
+							PlayerInventory[i].SlotNo
+						] = `<div class="inventoryslot"><img src="RE3R/G19Handgun4.png" alt="G19 Handgun"/><div class="quantity">${PlayerInventory[i].Count}</div></div>`;
+					else if (PlayerInventory[i].WeaponParts == 5) {
 						newData[
-							PlayerInventory[i].SlotPosition
-						] = `<div class="inventoryslot2"><img src="RE3R/G19Handgun5.png" alt="G19 Handgun"/><div class="quantity">${PlayerInventory[i].Quantity}</div></div>`;
+							PlayerInventory[i].SlotNo
+						] = `<div class="inventoryslot2"><img src="RE3R/G19Handgun5.png" alt="G19 Handgun"/><div class="quantity">${PlayerInventory[i].Count}</div></div>`;
 					}
-					else if (PlayerInventory[i].Attachments == 6)
+					else if (PlayerInventory[i].WeaponParts == 6)
 						newData[
-							PlayerInventory[i].SlotPosition
-						] = `<div class="inventoryslot"><img src="RE3R/G19Handgun6.png" alt="G19 Handgun"/><div class="quantity">${PlayerInventory[i].Quantity}</div></div>`;
-					else if (PlayerInventory[i].Attachments == 7) {
+							PlayerInventory[i].SlotNo
+						] = `<div class="inventoryslot"><img src="RE3R/G19Handgun6.png" alt="G19 Handgun"/><div class="quantity">${PlayerInventory[i].Count}</div></div>`;
+					else if (PlayerInventory[i].WeaponParts == 7) {
 						newData[
-							PlayerInventory[i].SlotPosition
-						] = `<div class="inventoryslot2"><img src="RE3R/G19Handgun7.png" alt="G19 Handgun"/><div class="quantity">${PlayerInventory[i].Quantity}</div></div>`;
+							PlayerInventory[i].SlotNo
+						] = `<div class="inventoryslot2"><img src="RE3R/G19Handgun7.png" alt="G19 Handgun"/><div class="quantity">${PlayerInventory[i].Count}</div></div>`;
 					}
 					else
 						newData[
-							PlayerInventory[i].SlotPosition
-						] = `<div class="inventoryslot"><img src="RE3R/G19Handgun.png" alt="G19 Handgun"/><div class="quantity">${PlayerInventory[i].Quantity}</div></div>`;
+							PlayerInventory[i].SlotNo
+						] = `<div class="inventoryslot"><img src="RE3R/G19Handgun.png" alt="G19 Handgun"/><div class="quantity">${PlayerInventory[i].Count}</div></div>`;
 					break;
 				case 2:
 					newData[
-						PlayerInventory[i].SlotPosition
-					] = `<div class="inventoryslot"><img src="RE3R/G18BurstHandgun.png" alt="G18 Burst Handgun"/><div class="quantity">${PlayerInventory[i].Quantity}</div></div>`;
+						PlayerInventory[i].SlotNo
+					] = `<div class="inventoryslot"><img src="RE3R/G18BurstHandgun.png" alt="G18 Burst Handgun"/><div class="quantity">${PlayerInventory[i].Count}</div></div>`;
 					break;
 				case 3:
 					newData[
-						PlayerInventory[i].SlotPosition
-					] = `<div class="inventoryslot"><img src="RE3R/G18Handgun.png" alt="G18 Handgun"/><div class="quantity">${PlayerInventory[i].Quantity}</div></div>`;
+						PlayerInventory[i].SlotNo
+					] = `<div class="inventoryslot"><img src="RE3R/G18Handgun.png" alt="G18 Handgun"/><div class="quantity">${PlayerInventory[i].Count}</div></div>`;
 					break;
 				case 4:
 					newData[
-						PlayerInventory[i].SlotPosition
-					] = `<div class="inventoryslot"><img src="RE3R/SamuraiEdge.png" alt="Samurai Edge"/><div class="quantity">${PlayerInventory[i].Quantity}</div></div>`;
+						PlayerInventory[i].SlotNo
+					] = `<div class="inventoryslot"><img src="RE3R/SamuraiEdge.png" alt="Samurai Edge"/><div class="quantity">${PlayerInventory[i].Count}</div></div>`;
 					break;
 				case 7:
 					newData[
-						PlayerInventory[i].SlotPosition
-					] = `<div class="inventoryslot2"><img src="RE3R/InfiniteMUPHandgun.png" alt="Infinite MUP Handgun"/><div class="quantity">${PlayerInventory[i].Quantity}</div></div>`;
+						PlayerInventory[i].SlotNo
+					] = `<div class="inventoryslot2"><img src="RE3R/InfiniteMUPHandgun.png" alt="Infinite MUP Handgun"/><div class="quantity">${PlayerInventory[i].Count}</div></div>`;
 					break;
 				case 11:
-					if (PlayerInventory[i].Attachments == 1) {
+					if (PlayerInventory[i].WeaponParts == 1) {
 						newData[
-							PlayerInventory[i].SlotPosition
-						] = `<div class="inventoryslot2"><img src="RE3R/M3Shotgun1.png" alt="M3 Shotgun"/><div class="quantity">${PlayerInventory[i].Quantity}</div></div>`;
+							PlayerInventory[i].SlotNo
+						] = `<div class="inventoryslot2"><img src="RE3R/M3Shotgun1.png" alt="M3 Shotgun"/><div class="quantity">${PlayerInventory[i].Count}</div></div>`;
 					}
-					else if (PlayerInventory[i].Attachments == 2) {
+					else if (PlayerInventory[i].WeaponParts == 2) {
 						newData[
-							PlayerInventory[i].SlotPosition
-						] = `<div class="inventoryslot"><img src="RE3R/M3Shotgun2.png" alt="M3 Shotgun"/><div class="quantity">${PlayerInventory[i].Quantity}</div></div>`;
+							PlayerInventory[i].SlotNo
+						] = `<div class="inventoryslot"><img src="RE3R/M3Shotgun2.png" alt="M3 Shotgun"/><div class="quantity">${PlayerInventory[i].Count}</div></div>`;
 					}
-					else if (PlayerInventory[i].Attachments == 3) {
+					else if (PlayerInventory[i].WeaponParts == 3) {
 						newData[
-							PlayerInventory[i].SlotPosition
-						] = `<div class="inventoryslot2"><img src="RE3R/M3Shotgun3.png" alt="M3 Shotgun"/><div class="quantity">${PlayerInventory[i].Quantity}</div></div>`;
+							PlayerInventory[i].SlotNo
+						] = `<div class="inventoryslot2"><img src="RE3R/M3Shotgun3.png" alt="M3 Shotgun"/><div class="quantity">${PlayerInventory[i].Count}</div></div>`;
 					}
-					else if (PlayerInventory[i].Attachments == 4) {
+					else if (PlayerInventory[i].WeaponParts == 4) {
 						newData[
-							PlayerInventory[i].SlotPosition
-						] = `<div class="inventoryslot"><img src="RE3R/M3Shotgun4.png" alt="M3 Shotgun"/><div class="quantity">${PlayerInventory[i].Quantity}</div></div>`;
+							PlayerInventory[i].SlotNo
+						] = `<div class="inventoryslot"><img src="RE3R/M3Shotgun4.png" alt="M3 Shotgun"/><div class="quantity">${PlayerInventory[i].Count}</div></div>`;
 					}
-					else if (PlayerInventory[i].Attachments == 5) {
+					else if (PlayerInventory[i].WeaponParts == 5) {
 						newData[
-							PlayerInventory[i].SlotPosition
-						] = `<div class="inventoryslot2"><img src="RE3R/M3Shotgun5.png" alt="M3 Shotgun"/><div class="quantity">${PlayerInventory[i].Quantity}</div></div>`;
+							PlayerInventory[i].SlotNo
+						] = `<div class="inventoryslot2"><img src="RE3R/M3Shotgun5.png" alt="M3 Shotgun"/><div class="quantity">${PlayerInventory[i].Count}</div></div>`;
 					}
-					else if (PlayerInventory[i].Attachments == 6) {
+					else if (PlayerInventory[i].WeaponParts == 6) {
 						newData[
-							PlayerInventory[i].SlotPosition
-						] = `<div class="inventoryslot"><img src="RE3R/M3Shotgun6.png" alt="M3 Shotgun"/><div class="quantity">${PlayerInventory[i].Quantity}</div></div>`;
+							PlayerInventory[i].SlotNo
+						] = `<div class="inventoryslot"><img src="RE3R/M3Shotgun6.png" alt="M3 Shotgun"/><div class="quantity">${PlayerInventory[i].Count}</div></div>`;
 					}
-					else if (PlayerInventory[i].Attachments == 7) {
+					else if (PlayerInventory[i].WeaponParts == 7) {
 						newData[
-							PlayerInventory[i].SlotPosition
-						] = `<div class="inventoryslot2"><img src="RE3R/M3Shotgun7.png" alt="M3 Shotgun"/><div class="quantity">${PlayerInventory[i].Quantity}</div></div>`;
+							PlayerInventory[i].SlotNo
+						] = `<div class="inventoryslot2"><img src="RE3R/M3Shotgun7.png" alt="M3 Shotgun"/><div class="quantity">${PlayerInventory[i].Count}</div></div>`;
 					}
 					else {
 						newData[
-							PlayerInventory[i].SlotPosition
-						] = `<div class="inventoryslot"><img src="RE3R/M3Shotgun.png" alt="M3 Shotgun"/><div class="quantity">${PlayerInventory[i].Quantity}</div></div>`;
+							PlayerInventory[i].SlotNo
+						] = `<div class="inventoryslot"><img src="RE3R/M3Shotgun.png" alt="M3 Shotgun"/><div class="quantity">${PlayerInventory[i].Count}</div></div>`;
 					}
 					break;
 				case 21:
-					if (PlayerInventory[i].Attachments == 1) {
+					if (PlayerInventory[i].WeaponParts == 1) {
 						newData[
-							PlayerInventory[i].SlotPosition
-						] = `<div class="inventoryslot2"><img src="RE3R/CQBRAssaultRifle1.png" alt="CQBR Assault Rifle"/><div class="quantity">${PlayerInventory[i].Quantity}</div></div>`;
-					} else if (PlayerInventory[i].Attachments == 2) {
+							PlayerInventory[i].SlotNo
+						] = `<div class="inventoryslot2"><img src="RE3R/CQBRAssaultRifle1.png" alt="CQBR Assault Rifle"/><div class="quantity">${PlayerInventory[i].Count}</div></div>`;
+					} else if (PlayerInventory[i].WeaponParts == 2) {
 						newData[
-							PlayerInventory[i].SlotPosition
-						] = `<div class="inventoryslot2"><img src="RE3R/CQBRAssaultRifle2.png" alt="CQBR Assault Rifle"/><div class="quantity">${PlayerInventory[i].Quantity}</div></div>`;
-					} else if (PlayerInventory[i].Attachments == 3) {
+							PlayerInventory[i].SlotNo
+						] = `<div class="inventoryslot2"><img src="RE3R/CQBRAssaultRifle2.png" alt="CQBR Assault Rifle"/><div class="quantity">${PlayerInventory[i].Count}</div></div>`;
+					} else if (PlayerInventory[i].WeaponParts == 3) {
 						newData[
-							PlayerInventory[i].SlotPosition
-						] = `<div class="inventoryslot2"><img src="RE3R/CQBRAssaultRifle3.png" alt="CQBR Assault Rifle"/><div class="quantity">${PlayerInventory[i].Quantity}</div></div>`;
-					} else if (PlayerInventory[i].Attachments == 4) {
+							PlayerInventory[i].SlotNo
+						] = `<div class="inventoryslot2"><img src="RE3R/CQBRAssaultRifle3.png" alt="CQBR Assault Rifle"/><div class="quantity">${PlayerInventory[i].Count}</div></div>`;
+					} else if (PlayerInventory[i].WeaponParts == 4) {
 						newData[
-							PlayerInventory[i].SlotPosition
-						] = `<div class="inventoryslot2"><img src="RE3R/CQBRAssaultRifle4.png" alt="CQBR Assault Rifle"/><div class="quantity">${PlayerInventory[i].Quantity}</div></div>`;
-					} else if (PlayerInventory[i].Attachments == 5) {
+							PlayerInventory[i].SlotNo
+						] = `<div class="inventoryslot2"><img src="RE3R/CQBRAssaultRifle4.png" alt="CQBR Assault Rifle"/><div class="quantity">${PlayerInventory[i].Count}</div></div>`;
+					} else if (PlayerInventory[i].WeaponParts == 5) {
 						newData[
-							PlayerInventory[i].SlotPosition
-						] = `<div class="inventoryslot2"><img src="RE3R/CQBRAssaultRifle5.png" alt="CQBR Assault Rifle"/><div class="quantity">${PlayerInventory[i].Quantity}</div></div>`;
-					} else if (PlayerInventory[i].Attachments == 6) {
+							PlayerInventory[i].SlotNo
+						] = `<div class="inventoryslot2"><img src="RE3R/CQBRAssaultRifle5.png" alt="CQBR Assault Rifle"/><div class="quantity">${PlayerInventory[i].Count}</div></div>`;
+					} else if (PlayerInventory[i].WeaponParts == 6) {
 						newData[
-							PlayerInventory[i].SlotPosition
-						] = `<div class="inventoryslot2"><img src="RE3R/CQBRAssaultRifle6.png" alt="CQBR Assault Rifle"/><div class="quantity">${PlayerInventory[i].Quantity}</div></div>`;
-					} else if (PlayerInventory[i].Attachments == 7) {
+							PlayerInventory[i].SlotNo
+						] = `<div class="inventoryslot2"><img src="RE3R/CQBRAssaultRifle6.png" alt="CQBR Assault Rifle"/><div class="quantity">${PlayerInventory[i].Count}</div></div>`;
+					} else if (PlayerInventory[i].WeaponParts == 7) {
 						newData[
-							PlayerInventory[i].SlotPosition
-						] = `<div class="inventoryslot2"><img src="RE3R/CQBRAssaultRifle7.png" alt="CQBR Assault Rifle"/><div class="quantity">${PlayerInventory[i].Quantity}</div></div>`;
+							PlayerInventory[i].SlotNo
+						] = `<div class="inventoryslot2"><img src="RE3R/CQBRAssaultRifle7.png" alt="CQBR Assault Rifle"/><div class="quantity">${PlayerInventory[i].Count}</div></div>`;
 					} else {
 						newData[
-							PlayerInventory[i].SlotPosition
-						] = `<div class="inventoryslot2"><img src="RE3R/CQBRAssaultRifle.png" alt="CQBR Assault Rifle"/><div class="quantity">${PlayerInventory[i].Quantity}</div></div>`;
+							PlayerInventory[i].SlotNo
+						] = `<div class="inventoryslot2"><img src="RE3R/CQBRAssaultRifle.png" alt="CQBR Assault Rifle"/><div class="quantity">${PlayerInventory[i].Count}</div></div>`;
 					}
 					break;
 				case 22:
 					newData[
-						PlayerInventory[i].SlotPosition
-					] = `<div class="inventoryslot2"><img src="RE3R/InfiniteCQBRAssaultRifle.png" alt="Infinite CQBR Assault Rifle"/><div class="quantity">${PlayerInventory[i].Quantity}</div></div>`;
+						PlayerInventory[i].SlotNo
+					] = `<div class="inventoryslot2"><img src="RE3R/InfiniteCQBRAssaultRifle.png" alt="Infinite CQBR Assault Rifle"/><div class="quantity">${PlayerInventory[i].Count}</div></div>`;
 					break;
 				case 31:
-					if (PlayerInventory[i].Attachments == 1) {
+					if (PlayerInventory[i].WeaponParts == 1) {
 						newData[
-							PlayerInventory[i].SlotPosition
-						] = `<div class="inventoryslot"><img src="RE3R/LightningHawk1.png" alt="Lightning Hawk"/><div class="quantity">${PlayerInventory[i].Quantity}</div></div>`;
+							PlayerInventory[i].SlotNo
+						] = `<div class="inventoryslot"><img src="RE3R/LightningHawk1.png" alt="Lightning Hawk"/><div class="quantity">${PlayerInventory[i].Count}</div></div>`;
 					} else {
 						newData[
-							PlayerInventory[i].SlotPosition
-						] = `<div class="inventoryslot"><img src="RE3R/LightningHawk.png" alt="Lightning Hawk"/><div class="quantity">${PlayerInventory[i].Quantity}</div></div>`;
+							PlayerInventory[i].SlotNo
+						] = `<div class="inventoryslot"><img src="RE3R/LightningHawk.png" alt="Lightning Hawk"/><div class="quantity">${PlayerInventory[i].Count}</div></div>`;
 					}
 					break;
 				case 32:
 					newData[
-						PlayerInventory[i].SlotPosition
-					] = `<div class="inventoryslot2"><img src="RE3R/RAIDEN.png" alt="RAI-DEN"/><div class="quantity">${PlayerInventory[i].Quantity}</div></div>`;
+						PlayerInventory[i].SlotNo
+					] = `<div class="inventoryslot2"><img src="RE3R/RAIDEN.png" alt="RAI-DEN"/><div class="quantity">${PlayerInventory[i].Count}</div></div>`;
 					break;
 				case 42:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot2"><img src="RE3R/MGLGrenadeLauncher.png" alt="MGL Grenade Launcher"/>
-<div class="ammo"><img src="RE3R/Explosive.png"/></div><div class="quantity">${PlayerInventory[i].Quantity}</div></div>`;
+<div class="ammo"><img src="RE3R/Explosive.png"/></div><div class="quantity">${PlayerInventory[i].Count}</div></div>`;
 					break;
 				case 46:
 					newData[
-						PlayerInventory[i].SlotPosition
-					] = `<div class="inventoryslot"><img src="RE3R/CombatKnife.png" alt="Combat Knife"/><div class="quantity">${PlayerInventory[i].Quantity}</div></div>`;
+						PlayerInventory[i].SlotNo
+					] = `<div class="inventoryslot"><img src="RE3R/CombatKnife.png" alt="Combat Knife"/><div class="quantity">${PlayerInventory[i].Count}</div></div>`;
 					break;
 				case 47:
 					newData[
-						PlayerInventory[i].SlotPosition
-					] = `<div class="inventoryslot"><img src="RE3R/SurvivalKnife.png" alt="Survival Knife"/><div class="quantity">${PlayerInventory[i].Quantity}</div></div>`;
+						PlayerInventory[i].SlotNo
+					] = `<div class="inventoryslot"><img src="RE3R/SurvivalKnife.png" alt="Survival Knife"/><div class="quantity">${PlayerInventory[i].Count}</div></div>`;
 					break;
 				case 48:
 					newData[
-						PlayerInventory[i].SlotPosition
-					] = `<div class="inventoryslot"><img src="RE3R/HotDogger.png" alt="Hot Dogger"/><div class="quantity">${PlayerInventory[i].Quantity}</div></div>`;
+						PlayerInventory[i].SlotNo
+					] = `<div class="inventoryslot"><img src="RE3R/HotDogger.png" alt="Hot Dogger"/><div class="quantity">${PlayerInventory[i].Count}</div></div>`;
 					break;
 				case 49:
 					newData[
-						PlayerInventory[i].SlotPosition
+						PlayerInventory[i].SlotNo
 					] = `<div class="inventoryslot2"><img src="RE3R/RocketLauncher.png" alt="Infinite Rocket Launcher"/><div class="quantity">∞</div></div>`;
 					break;
 				case 65:
 					newData[
-						PlayerInventory[i].SlotPosition
-					] = `<div class="inventoryslot"><img src="RE3R/HandGrenade.png" alt="Hand Grenade"/><div class="quantity">${PlayerInventory[i].Quantity}</div></div>`;
+						PlayerInventory[i].SlotNo
+					] = `<div class="inventoryslot"><img src="RE3R/HandGrenade.png" alt="Hand Grenade"/><div class="quantity">${PlayerInventory[i].Count}</div></div>`;
 					break;
 				case 66:
 					newData[
-						PlayerInventory[i].SlotPosition
-					] = `<div class="inventoryslot"><img src="RE3R/FlashGrenade.png" alt="Flash Grenade"/><div class="quantity">${PlayerInventory[i].Quantity}</div></div>`;
+						PlayerInventory[i].SlotNo
+					] = `<div class="inventoryslot"><img src="RE3R/FlashGrenade.png" alt="Flash Grenade"/><div class="quantity">${PlayerInventory[i].Count}</div></div>`;
 					break;
 				default:
 					break;
