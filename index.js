@@ -6,6 +6,11 @@ var JSON_ADDRESS = "127.0.0.1";
 const JSON_PORT = 7190;
 const POLLING_RATE = 333;
 var JSON_ENDPOINT = `http://${JSON_ADDRESS}:${JSON_PORT}/`;
+const JSON_REQUEST = new Request(JSON_ENDPOINT, {
+  method: "get",
+  mode: "cors",
+  targetAddressSpace: "loopback",
+});
 
 var IsSeparated = false;
 var IsPlayer2 = false;
@@ -57,7 +62,7 @@ var Desc = function (a, b) {
 };
 
 function getData() {
-	fetch(JSON_ENDPOINT)
+	fetch(JSON_REQUEST)
 		.then(function (response) {
 			return response.json();
 		})
